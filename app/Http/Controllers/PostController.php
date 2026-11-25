@@ -10,8 +10,13 @@ use Illuminate\Support\Str;
 use App\Models\Category;
 use App\Models\Technology;
 
+use Illuminate\Support\Facades\Cache;
+
 class PostController extends Controller
 {
+
+
+
 
 
 
@@ -103,8 +108,14 @@ class PostController extends Controller
         $post = Post::create($data);
         $post->technologies()->attach($request->technologies ?? []);
 
+        // store(): setelah Post::create(...) dan attach technologies
+        Cache::forget('api.categories');
+        Cache::forget('dashboard.stats');
+
         return redirect()->route('posts.index')
             ->with('success', 'Post berhasil ditambahkan.');
+
+
     }
 
 
@@ -179,6 +190,12 @@ class PostController extends Controller
             Storage::disk('public')->delete($oldThumbnail);
         }
 
+        // update(): setelah $post->save(); (sebelum return redirect)
+        Cache::forget('api.categories');
+        Cache::forget('dashboard.stats');
+
+
+
         return redirect()->route('posts.index')
             ->with('success', 'Post berhasil diperbarui.');
     }
@@ -192,6 +209,12 @@ class PostController extends Controller
     {
         $post = Post::findOrFail($id);
         $post->delete();
+
+        // destroy(): setelah $post->delete();
+        Cache::forget('api.categories');
+        Cache::forget('dashboard.stats');
+
+ 
 
         return redirect()->route('posts.index')
             ->with('success', 'Post dipindahkan ke Trash!');
@@ -207,6 +230,8 @@ class PostController extends Controller
     {
         $posts = Post::onlyTrashed()->orderBy('deleted_at', 'desc')->get();
         return view('posts.trash', compact('posts'));
+
+        
     }
 
 
@@ -219,6 +244,12 @@ class PostController extends Controller
     {
         $post = Post::withTrashed()->findOrFail($id);
         $post->restore();
+
+        // restore(): setelah $post->restore();
+        Cache::forget('api.categories');
+        Cache::forget('dashboard.stats');
+
+ 
 
         return redirect()->route('posts.trash')->with('success', 'Post berhasil dikembalikan.');
     }
@@ -242,6 +273,10 @@ class PostController extends Controller
         }
 
         $post->forceDelete();
+
+        // forceDelete(): setelah $post->forceDelete();
+        Cache::forget('api.categories');
+        Cache::forget('dashboard.stats'); 
 
         return redirect()->route('posts.trash')->with('success', 'Post dihapus permanen.');
     }

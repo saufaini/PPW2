@@ -60,6 +60,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
     Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
+
+    Route::post('/dashboard/clear-cache', [DashboardController::class, 'clearCache'])->name('dashboard.clear-cache');
 });
 
 require __DIR__.'/auth.php';

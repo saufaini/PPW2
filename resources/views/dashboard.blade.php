@@ -4,7 +4,7 @@
 @section('content')
     <h1 class="page-title mb-6">Dashboard</h1>
 
-    <div class="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+    <div class="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">        
         <x-stat-card label="Total Post" :value="$totalPosts" />
         <x-stat-card label="Published" :value="$totalPublished" color="text-green-600" />
         <x-stat-card label="Draft" :value="$totalDraft" color="text-orange-600" />
@@ -12,6 +12,9 @@
 
         <x-stat-card label="Messages" :value="$totalMessages" color="text-sky-600" />
         <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="text-rose-600" />
+
+        <x-stat-card label="Job Pending" :value="$pendingJobs" color="text-amber-600" />
+        <x-stat-card label="Job Gagal" :value="$failedJobs" color="text-rose-600" />
     </div>
     
     <h2 class="mb-3 text-lg font-semibold">Post per Bulan</h2>
@@ -26,6 +29,25 @@
         @endforelse
     </div>
 
+    <h2 class="mb-3 text-lg font-semibold">Status Cache</h2>
+    <div class="card mb-6">
+        @foreach ($cacheStatus as $key => $ada)
+            <div class="flex items-center justify-between border-b border-slate-100 py-2 text-sm last:border-0">
+                <span class="font-mono">{{ $key }}</span>
+                @if ($ada)
+                    <span class="badge badge-published">Tersimpan</span>
+                @else
+                    <span class="badge badge-draft">Kosong</span>
+                @endif
+            </div>
+        @endforeach
+
+        <form action="{{ route('dashboard.clear-cache') }}" method="POST" class="mt-4">
+            @csrf
+            <button type="submit" class="btn btn-outline">Bersihkan Cache</button>
+        </form>
+    </div>
+
     <h2 class="mb-3 text-lg font-semibold">5 Post Terbaru</h2>
     @forelse ($latestPosts as $post)
         <div class="card mb-3">
@@ -37,20 +59,4 @@
     @endforelse
 @endsection
 
-<!-- <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
-            </div>
-        </div>
-    </div>
-</x-app-layout> -->

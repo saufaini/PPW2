@@ -7,6 +7,8 @@ use App\Models\Post;
 use Illuminate\Http\Request;
 use App\Models\Technology;
 
+use Illuminate\Support\Facades\Cache;
+
 class BlogController extends Controller
 {
     public function index(Request $request)
@@ -21,7 +23,8 @@ class BlogController extends Controller
             ->when($request->category, fn ($q, $c) =>
                 $q->whereHas('category', fn ($w) => $w->where('slug', $c)))
             ->when($request->technology, fn ($q, $t) =>
-                $q->whereHas('technologies', fn ($w) => $w->where('slug', $t)));    
+                $q->whereHas('technologies', fn ($w) => $w->where('slug', $t)));  
+                
 
         switch ($request->query('sort')) {
             case 'terlama':
@@ -41,8 +44,22 @@ class BlogController extends Controller
         }
 
         $posts = $query->paginate(9)->withQueryString();
-        $categories = Category::orderBy('name')->get();
-        $technologies = Technology::orderBy('name')->get();
+        // $categories = Category::orderBy('name')->get();
+        // $technologies = Technology::orderBy('name')->get();
+
+        // $categories = Cache::remember('blog.categories', 3600, fn () =>
+        //     Category::orderBy('name')->get());
+
+        // $technologies = Cache::remember('blog.technologies', 3600, fn () =>
+        //     Technology::orderBy('name')->get());
+
+        $categories = collect(Cache::remember('blog.categories', 3600, fn () =>
+            Category::orderBy('name')->get(['name', 'slug'])->toArray()
+        ))->map(fn ($c) => (object) $c);
+
+        $technologies = collect(Cache::remember('blog.technologies', 3600, fn () =>
+            Technology::orderBy('name')->get(['name', 'slug'])->toArray()
+        ))->map(fn ($t) => (object) $t);
 
         return view('blog.index', compact('posts', 'categories', 'technologies'));
     }

@@ -5,10 +5,6 @@
     <div class="card mx-auto max-w-xl">
         <h1 class="page-title mb-4">Hubungi Saya</h1>
 
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
         <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
             @csrf
             <div>
