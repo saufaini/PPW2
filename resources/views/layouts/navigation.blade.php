@@ -9,6 +9,10 @@
         ['Blog', 'blog.index', 'blog.*'],
         ['Contact', 'contact', 'contact'],
     ];
+
+    if (Auth::check() && Auth::user()->role === 'admin') {
+        $links[] = ['Dashboard', 'dashboard', 'dashboard'];
+    }
 @endphp
 
 <nav class="border-b border-slate-200 bg-white">
@@ -25,7 +29,6 @@
                 </li>
             @endforeach
         </ul>
-                </ul>
 
         @auth
             <div class="flex items-center gap-3 text-sm">
