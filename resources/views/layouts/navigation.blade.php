@@ -75,11 +75,6 @@
                     </form>
                 </div>
             @endif
-        @else
-            <a href="{{ route('login') }}"
-               class="shrink-0 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium transition {{ request()->routeIs('login') ? 'border-indigo-200 bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50 hover:text-indigo-600' }}">
-                Login
-            </a>
         @endauth
     </div>
 </nav>

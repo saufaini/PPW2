@@ -2,7 +2,17 @@
 @section('title', 'Blog')
 
 @section('content')
-    <h1 class="page-title mb-6">Blog</h1>
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 class="page-title">Blog</h1>
+
+        @auth
+            @if (Auth::user()->role === 'admin')
+                <a href="{{ route('posts.create') }}" class="btn btn-primary">post+</a>
+            @endif
+        @else
+            <a href="{{ route('login') }}" class="btn btn-primary">post+</a>
+        @endauth
+    </div>
 
     <form method="GET" action="{{ route('blog.index') }}" class="card mb-6 flex flex-wrap items-end gap-3 p-4">
         <div class="min-w-48 flex-1">

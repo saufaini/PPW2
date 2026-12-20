@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Category;
 use App\Models\Post;
 use App\Models\Technology;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -92,5 +93,29 @@ class BlogPageTest extends TestCase
 
         $this->get('/blog/'.$draft->slug)->assertNotFound();
         $this->get('/blog/slug-yang-tidak-ada')->assertNotFound();
+    }
+
+    public function test_public_navigation_hides_login_button_and_blog_shows_post_plus_to_login(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('Login');
+
+        $this->get('/blog')
+            ->assertOk()
+            ->assertDontSee('Login')
+            ->assertSee('post+')
+            ->assertSee(route('login'), false);
+    }
+
+    public function test_admin_sees_post_plus_linking_to_create_post_on_blog_page(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get('/blog')
+            ->assertOk()
+            ->assertSee('post+')
+            ->assertSee(route('posts.create'), false);
     }
 }
