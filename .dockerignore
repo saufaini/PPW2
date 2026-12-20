@@ -6,6 +6,8 @@
 database/database.sqlite
 node_modules
 public/build
+public/hot
+public/fonts-manifest.dev.json
 public/storage
 storage/logs/*.log
 tests

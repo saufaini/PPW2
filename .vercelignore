@@ -4,6 +4,10 @@
 vendor
 node_modules
 database/database.sqlite
+public/build
+public/hot
+public/fonts-manifest.dev.json
+public/storage
 storage/logs/*.log
 docs
 tests

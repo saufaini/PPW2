@@ -21,7 +21,8 @@ RUN composer install --no-dev --no-interaction --no-progress \
     --no-scripts --optimize-autoloader --prefer-dist
 COPY . .
 COPY --from=assets /app/public/build ./public/build
-RUN mkdir -p storage/framework/cache storage/framework/sessions \
+RUN rm -f public/hot public/fonts-manifest.dev.json \
+    && mkdir -p storage/framework/cache storage/framework/sessions \
     storage/framework/views storage/app/public/posts/thumbnails \
     storage/app/public/posts/gallery bootstrap/cache \
     && ln -sfn /app/storage/app/public /app/public/storage \
